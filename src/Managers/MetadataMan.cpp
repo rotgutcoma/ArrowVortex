@@ -226,10 +226,14 @@ struct MetadataManImpl : public MetadataMan {
         fs::path out;
         int priority = 0;
         auto audioFiles =
-            File::findFiles(gSimfile->getDir(), false, ".ogg;.wav;.mp3");
+            File::findFiles(gSimfile->getDir(), false, ".ogg;.wav;.mp3;.opus");
         for (auto& audioFile : audioFiles) {
             auto ext = pathToUtf8(audioFile.extension());
             Str::toLower(ext);
+            if (ext == ".opus" && priority < 4) {
+                out = audioFile;
+                priority = 4;
+            }
             if (ext == ".ogg" && priority < 3) {
                 out = audioFile;
                 priority = 3;

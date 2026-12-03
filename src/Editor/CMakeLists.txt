@@ -37,6 +37,7 @@ list(APPEND SRC
 	"History.cpp"
 	"LoadMp3.cpp"
 	"LoadOgg.cpp"
+	"LoadOpus.cpp"
 	"LoadWav.cpp"
 	"Menubar.cpp"
 	"Minimap.cpp"

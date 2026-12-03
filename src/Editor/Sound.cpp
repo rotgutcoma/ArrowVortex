@@ -186,6 +186,8 @@ void Sound::Thread::cleanup() {
 
 SoundSource* LoadOgg(std::ifstream&& file, std::string& title,
                      std::string& artist);  // Defined in "load_ogg.cpp".
+SoundSource* LoadOpus(std::ifstream&& file, std::string& title,
+                      std::string& artist);  // Defined in "load_opus.cpp".
 SoundSource* LoadMP3(std::ifstream&& file, std::string& title,
                      std::string& artist);  // Defined in "load_mp3.cpp".
 SoundSource* LoadWav(std::ifstream&& file, std::string& title,
@@ -227,12 +229,18 @@ bool Sound::load(fs::path path, bool threaded, std::string& title,
         // Call the load function associated with the extension.
         auto ext = pathToUtf8(path.extension());
         Str::toLower(ext);
-        if (ext == ".ogg")
+        if (ext == ".ogg") {
             source = LoadOgg(std::move(file), title, artist);
-        else if (ext == ".mp3")
+            if (source == nullptr) {
+                if (std::ifstream file(path.c_str(), std::ios::in | std::ios::binary); file.good())
+                    source = LoadOpus(std::move(file), title, artist);
+            }
+        } else if (ext == ".mp3")
             source = LoadMP3(std::move(file), title, artist);
         else if (ext == ".wav")
             source = LoadWav(std::move(file), title, artist);
+        else if (ext == ".opus")
+            source = LoadOpus(std::move(file), title, artist);
         else {
             Debug::blockBegin(Debug::ERROR, "could not load audio file");
             Debug::log("file: %s\n", pathToUtf8(path).c_str());
