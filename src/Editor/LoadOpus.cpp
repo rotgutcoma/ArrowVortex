@@ -23,7 +23,7 @@ struct OpusLoader : public SoundSource {
 
     int readFrames(int frames, short* buffer) override;
 
-    OggOpusFile* opusfile;
+    OggOpusFile* opusfile = nullptr;
     int numFrames;
     int numFramesLeft;
     int numChannels;

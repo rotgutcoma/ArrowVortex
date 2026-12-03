@@ -24,7 +24,7 @@ struct OggLoader : public SoundSource {
 
     int readFrames(int frames, short* buffer) override;
 
-    OggVorbis_File* vf;
+    OggVorbis_File* vf = nullptr;
     int numFrames;
     int numFramesLeft;
     int numChannels;
