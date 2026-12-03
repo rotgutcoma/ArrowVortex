@@ -22,6 +22,8 @@
     "libogg",
     "libvorbis",
     "opengl",
+    "opus",
+    "opusfile",
     "sdl3"
   ]
 }

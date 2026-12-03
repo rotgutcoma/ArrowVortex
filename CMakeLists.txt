@@ -83,6 +83,8 @@ find_package(OpenGL REQUIRED)
 find_package(SDL3 CONFIG REQUIRED)
 find_package(Stb REQUIRED)
 find_package(Vorbis REQUIRED)
+find_package(Opus CONFIG REQUIRED)
+find_package(OpusFile CONFIG REQUIRED)
 
 add_subdirectory(src/Core)
 add_subdirectory(src/Dialogs)
