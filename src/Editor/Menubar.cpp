@@ -314,6 +314,7 @@ struct MenuBarImpl : public Menubar {
         add(hAudio, CONVERT_MUSIC_TO_OGG, "Convert simfile to ogg");
         add(hAudio, CONVERT_MUSIC_TO_MP3, "Convert simfile to mp3");
         add(hAudio, CONVERT_MUSIC_TO_WAV, "Convert simfile to wav");
+        add(hAudio, CONVERT_MUSIC_TO_OPUS, "Convert simfile to opus");
 
         // View > Beatlines menu.
         myBeatlineMenu = newMenu();

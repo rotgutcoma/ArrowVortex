@@ -54,10 +54,11 @@ static SDL_DialogFileFilter loadFilters[] = {
      "mp4;mkv;avi;mov;webm"},
     {"All Files (*.*)", "*"}};
 
-#define SAVE_FILTERS_COUNT 4
+#define SAVE_FILTERS_COUNT 5
 static SDL_DialogFileFilter saveFilters[] = {{"Ogg Vorbis (*.ogg)", "ogg"},
                                              {"MP3 Audio (*.mp3)", "mp3"},
                                              {"Waveform (*.wav)", "wav"},
+                                             {"Ogg Opus (*.opus)", "opus"},
                                              {"All Files (*.*)", "*"}};
 
 // ================================================================================================
@@ -409,6 +410,7 @@ struct MusicImpl : public Music, public MixSource {
         // Figure out save format.
         AudioFormat fmt = ext == "wav"   ? AudioFormat::WAV
                           : ext == "mp3" ? AudioFormat::MP3
+                         : ext == "opus" ? AudioFormat::OPUS
                                          : AudioFormat::OGG;
 
         if (filterIndex == 1)
@@ -456,6 +458,10 @@ struct MusicImpl : public Music, public MixSource {
             case AudioFormat::OGG:
                 out_ext = ".ogg";
                 encoder = "Ogg Vorbis";
+                break;
+            case AudioFormat::OPUS:
+                out_ext = ".opus";
+                encoder = "Ogg Opus";
                 break;
             default:
                 break;

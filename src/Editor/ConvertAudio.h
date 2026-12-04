@@ -10,6 +10,7 @@ enum class AudioFormat {
     OGG,
     MP3,
     WAV,
+    OPUS,
 };
 
 struct OggConversionThread : public BackgroundThread {

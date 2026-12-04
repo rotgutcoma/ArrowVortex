@@ -547,6 +547,10 @@ bool Action::perform(Type action) {
             gMusic->startAudioConversion(AudioFormat::WAV);
             break;
         }
+        case CONVERT_MUSIC_TO_OPUS: {
+            gMusic->startAudioConversion(AudioFormat::OPUS);
+            break;
+        }
 
         case SPEED_RESET: {
             gMusic->setSpeed(100);

@@ -78,6 +78,11 @@ static void format_codec_info(AudioFormat format, AVCodecID* codec_id,
             *default_frame_size = 4096;
             *default_fmt = AV_SAMPLE_FMT_S16;
             break;
+        case AudioFormat::OPUS:
+            *codec_id = AV_CODEC_ID_OPUS;
+            *default_frame_size = 960;
+            *default_fmt = AV_SAMPLE_FMT_FLTP;
+            break;
         case AudioFormat::OGG:
         default:
             *codec_id = AV_CODEC_ID_VORBIS;
@@ -271,6 +276,11 @@ static int open_output_file(const char* filename,
     av_channel_layout_default(&avctx->ch_layout, OUTPUT_CHANNELS);
     avctx->sample_rate = input_codec_context->sample_rate;
     avctx->bit_rate = OUTPUT_BIT_RATE;
+    if (codec_id = AV_CODEC_ID_OPUS) {
+        avctx->sample_rate = 48000;
+        avctx->strict_std_compliance = FF_COMPLIANCE_EXPERIMENTAL;
+    }
+    
 
     ret = avcodec_get_supported_config(
         avctx, nullptr, AV_CODEC_CONFIG_SAMPLE_FORMAT, 0,
@@ -381,7 +391,7 @@ static int init_resampler(AVCodecContext* input_codec_context,
      * not greater than the number of samples to be converted.
      * If the sample rates differ, this case has to be handled differently
      */
-    av_assert0(output_codec_context->sample_rate ==
+    av_assert0(output_codec_context->codec_id == AV_CODEC_ID_OPUS || output_codec_context->sample_rate ==
                input_codec_context->sample_rate);
 
     /* Open the resampler with the specified parameters. */
